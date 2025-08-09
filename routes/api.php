@@ -1,21 +1,15 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use \Illuminate\Http\Request;
+use \App\Http\Controllers\PostController;
 
-Route::get('/', function () {
-    return response()->json([
-        "name"=>"reza kouhsari"
-    ]);
-});
+Route::get('/', [PostController::class,"index"]);  // index
+Route::get('/{id}', [PostController::class,"show"]);  // show
+Route::post('/', [PostController::class,"store"]);  // store
+Route::put('/{id}', [PostController::class,"update"]);  // update
+Route::delete('/{id}', [PostController::class,"delete"]);  // delete
 
-Route::get('/courses/{slug}', function ($slug) {
-    return response()->json(["course_name"=>$slug]);
-});
 
-Route::post('/data', function (Request $request) {
-    return response()->json([
-        "name_user"=>$request->name,
-        "email_user"=>$request->email
-    ]);
-});
+
+
+
