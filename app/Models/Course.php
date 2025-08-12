@@ -8,5 +8,5 @@ class Course extends Model
 {
     protected $table='courses';
 
-    protected $fillable=['title','slug','description'];
+    protected $fillable=['title','slug','description','image'];
 }
