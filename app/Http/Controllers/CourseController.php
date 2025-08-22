@@ -3,17 +3,29 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\Student;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
 class CourseController
 {
     public function index(){
-        $post=Course::all();
+        $post=Course::with(['students'])->get();
         return response()->json($post);
     }
+
+
+
+
+
+
+
+
+
+
+
+
 
     public function show($id){
         $post=Course::find($id);
@@ -25,6 +37,24 @@ class CourseController
 
         return response()->json($post);
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     public function store(Request $request){
@@ -56,8 +86,6 @@ class CourseController
             "post"=>$post
         ],201);
     }
-
-
 
     public function update(Request $request,$id){
         $post=Course::find($id);

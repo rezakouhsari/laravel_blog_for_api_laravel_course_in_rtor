@@ -10,4 +10,6 @@ class User extends reza
 
     protected $table='users';
 
+
+
 }
